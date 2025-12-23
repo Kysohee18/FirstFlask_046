@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Flask</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="login-card">
+        <h1>Silakan Masuk</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <label for="username" style="display:block; text-align:left; margin-bottom:5px;">Username</label>
+            <input type="text" name="data_input" id="username" placeholder="Ketik nama anda..." required>
+            
+            <button type="submit">LOGIN</button>
+        </form>
+    </div>
+
+</body>
+</html>

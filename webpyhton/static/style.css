@@ -1,0 +1,159 @@
+/*Gunakan Google Fonts untuk Serif dan Monospace semua pada bagian css menggunakan ai */ 
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,900&family=Roboto+Mono:wght@400;700&display=swap');
+
+:root {
+    
+    --bg-cream: #FDF6E3;
+    --accent-red: #E76F51;    
+    --accent-blue: #264653;  
+    --highlight: #E9C46A;     
+    --text-dark: #2B2D42;     
+    
+    /* KONFIGURASI BORDER & SHADOW */
+    --border-thick: 3px solid var(--text-dark);
+    --hard-shadow: 6px 6px 0px 0px var(--text-dark);
+    --hard-shadow-hover: 3px 3px 0px 0px var(--text-dark);
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: 'Roboto Mono', monospace; /* Body text Monospace */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    
+
+    background-image: radial-gradient(var(--highlight) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* LAYOUT: BENTO BOX STYLE */
+.container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* KARTU LOGIN UTAMA */
+.login-card {
+    background-color: #fff;
+    border: var(--border-thick);
+    box-shadow: var(--hard-shadow);
+    padding: 40px;
+    width: 320px;
+    position: relative;
+    z-index: 2;
+}
+
+/* TYPOGRAPHY */
+h1 {
+    font-family: 'Merriweather', serif; /* Judul Serif Tebal */
+    font-weight: 900;
+    font-style: italic;
+    font-size: 2.5rem;
+    color: var(--accent-blue);
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+p.subtitle {
+    margin-bottom: 30px;
+    font-size: 0.85rem;
+    color: var(--accent-red);
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* FORM ELEMENTS */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    background-color: var(--highlight); /* Label seperti stabilo */
+    display: inline-block;
+    padding: 2px 5px;
+    border: 1px solid var(--text-dark);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #fff;
+    border: 2px solid var(--text-dark);
+    border-radius: 0; /* Kotak sempurna */
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    background-color: var(--bg-cream);
+    box-shadow: 4px 4px 0px 0px var(--highlight); /* Shadow kuning saat mengetik */
+}
+
+/* TOMBOL RETRO */
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--accent-red);
+    color: var(--bg-cream);
+    border: var(--border-thick);
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: var(--hard-shadow);
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    transform: translate(3px, 3px); /* Efek tombol ditekan */
+    box-shadow: var(--hard-shadow-hover);
+    background-color: var(--accent-blue);
+}
+
+/* FLASH MESSAGE (STICKER STYLE) */
+.flash-message {
+    background-color: var(--highlight);
+    color: var(--text-dark);
+    border: 2px solid var(--text-dark);
+    padding: 10px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    box-shadow: 4px 4px 0px 0px var(--text-dark);
+    position: relative;
+}
+
+/* DEKORASI VERTIKAL TEKS (JAPANESE STYLE) */
+.vertical-deco {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: 'Merriweather', serif;
+    font-weight: 900;
+    font-size: 3rem;
+    color: var(--text-dark);
+    text-shadow: 3px 3px 0px var(--highlight);
+    user-select: none;
+    height: 400px;
+    text-align: right;
+    display: none; /* Sembunyikan di HP */
+}
+
+/* Tampilkan dekorasi vertikal hanya di layar besar */
+@media (min-width: 768px) {
+    .vertical-deco {
+        display: block;
+    }
+}
